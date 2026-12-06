@@ -90,3 +90,7 @@ curl -fsSL https://hl7.org/fhir/R4/patient-example.json -o patient-example.json
 python examples/fhir_patient.py patient-example.json
 python -m pytest -q
 ```
+
+## Monitor a real public-data import
+
+Run `python examples/public_data_run.py public_runs` in a fresh directory, then `python -m monitor.cli --input public_runs --output public_report`. The importer fetches and checks the public AirPassengers table distributed by Rdatasets. Each invocation appends an actual run duration, status and processed-record count. The ticket and registry tables start empty.
