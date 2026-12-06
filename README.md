@@ -18,6 +18,8 @@ This Python project checks pipeline runs with pandas and calculates failure rate
 
 ### Example output
 
+![Dashboard generated from the demo pipeline runs](docs/dashboard.png)
+
 After running the commands below, open `reports/dashboard.html` in your browser. Generated files include `reports/pipeline_reliability.png`, CSVs, and an executive summary. The sample inputs and derived reports are generated locally instead of committing large generated artifacts; GitHub Actions runs the same workflow.
 
 ## Quick start
@@ -78,3 +80,13 @@ tests/              # core logic and end-to-end tests
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+## FHIR Patient import example
+
+Try the public [HL7 R4 example Patient](https://hl7.org/fhir/R4/patient-example.json). This example uses a fictional patient. The local import contract requires an ID and checks the types or allowed values of two optional fields. Full FHIR profiles, terminology validation, identity linkage and clinical deployment are outside its scope.
+
+```sh
+curl -fsSL https://hl7.org/fhir/R4/patient-example.json -o patient-example.json
+python examples/fhir_patient.py patient-example.json
+python -m pytest -q
+```
