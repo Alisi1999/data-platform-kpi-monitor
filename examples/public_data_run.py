@@ -12,6 +12,15 @@ SOURCE = "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/AirPasseng
 
 def main(directory):
     directory.mkdir(parents=True, exist_ok=True)
+    for filename, fields in [
+        ("tickets.csv", ["ticket_id", "opened_date", "pipeline", "category", "status"]),
+        ("use_case_registry.csv", ["use_case_id", "name", "type", "status", "owner_team"]),
+    ]:
+        target = directory / filename
+        if not target.exists():
+            with target.open("x", newline="") as handle:
+                csv.writer(handle).writerow(fields)
+
     path = directory / "pipeline_runs.csv"
     start = time.monotonic()
     now = datetime.now(timezone.utc)
@@ -31,15 +40,7 @@ def main(directory):
                 writer.writerow(["run_id", "run_date", "pipeline", "status",
                                  "duration_seconds", "records_processed"])
             writer.writerow([uuid4().hex, now.date(), "public-airpassengers", status,
-                             round(time.monotonic() - start, 3), count])
-    for filename, fields in [
-        ("tickets.csv", ["ticket_id", "opened_date", "pipeline", "category", "status"]),
-        ("use_case_registry.csv", ["use_case_id", "name", "type", "status", "owner_team"]),
-    ]:
-        target = directory / filename
-        if not target.exists():
-            with target.open("x", newline="") as handle:
-                csv.writer(handle).writerow(fields)
+                             time.monotonic() - start, count])
 
 
 if __name__ == "__main__":
